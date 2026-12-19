@@ -1,0 +1,383 @@
+---
+title: "Relay · Case study deck"
+permalink: /relay/deck/
+listed: false
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Relay · Case study deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+@page{size:1920px 1080px;margin:0}
+html,body{margin:0;background:#5A6070}
+body{counter-reset:page}
+section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;break-after:page;margin:0 auto 24px}
+@media print{section{margin:0} html,body{background:none}}
+aside{display:none}
+/* Relay deck: ink #0F1B2D, paper #F5F6F8, cobalt #2747F0. Scale 120 / 72 / 44 / 32 / 24. */
+section{padding:128px 128px 160px;background:#F5F6F8;color:#0F1B2D;font-family:'Hanken Grotesk',Arial,sans-serif;display:flex;flex-direction:column;counter-increment:page}
+section.dark{background:#0F1B2D;color:#F5F6F8;padding:128px}
+section.accent{background:#2747F0;color:#FBFBFD;padding:128px}
+section.soft{background:#E7EBFF}
+p{margin:0}
+h1{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:120px;line-height:1.02;font-weight:700;letter-spacing:-3px;margin:0;width:1500px}
+h2{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:72px;line-height:1.06;font-weight:700;letter-spacing:-1.5px;margin:0;width:1480px}
+h2.h2s{font-size:60px;line-height:1.08;width:760px}
+h2.h2a{font-size:60px;line-height:1.08;width:1560px}
+h3{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:44px;line-height:1.12;font-weight:700;letter-spacing:-0.5px;margin:0}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2747F0;margin:0 0 32px}
+.dark .eyebrow{color:#9FB0FF}
+.accent .eyebrow{color:#DCE2FF}
+.body{font-size:32px;line-height:1.38;color:#3D4A5E}
+.small{font-size:24px;line-height:1.4;color:#566276}
+.dark .small{color:#A9B4C6}
+.lede{font-size:44px;line-height:1.25;color:#3D4A5E}
+.dark .lede{color:#C5CEDC}
+.cov{margin-top:48px;width:1200px}
+.wide{width:1400px;margin-top:44px}
+.grow{flex:1}
+.tag{font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#566276;margin:0 0 20px}
+.mark{display:flex;align-items:center;gap:16px}
+.mark .dot{width:22px;height:22px;border-radius:11px;background:#8FA3FF}
+.mark p{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:44px;font-weight:700;letter-spacing:-1px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.foot p{font-size:24px;line-height:1.3;color:#566276}
+.foot .pg{font-size:24px;color:#566276;font-weight:600}
+.pg::after{content:counter(page)}
+/* cards and rows */
+.card{background:#FDFDFE;border-radius:24px;padding:44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.card.dk{background:#0F1B2D}
+.card.dk h3{color:#F5F6F8}
+.card.dk .body{color:#C5CEDC}
+.card.dk .tag{color:#9FB0FF}
+.two{display:flex;gap:48px}
+.two .card{flex:1;min-height:360px}
+.three{display:flex;gap:64px}
+.step{flex:1;border-top:3px solid #0F1B2D;padding-top:28px;display:flex;flex-direction:column;gap:18px}
+.num{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:44px;font-weight:700;line-height:1.12;letter-spacing:-0.5px;color:#2747F0}
+.who{font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2747F0}
+.plan{margin-bottom:44px}
+.measure{border-top:2px solid #D3D9E3;padding-top:28px}
+/* hours chart */
+.chart{margin-top:56px;display:flex;flex-direction:column;gap:18px}
+.crow{display:flex;gap:40px;align-items:center}
+.clab{width:300px;display:flex;flex-direction:column;gap:4px}
+.clab h3{font-size:32px;letter-spacing:0}
+.track{position:relative;width:1324px;height:76px;background:#E6E9EF;border-radius:12px}
+.bar{position:absolute;top:0;height:76px;border-radius:12px;display:flex;align-items:center;padding:0 22px;box-sizing:border-box}
+.bar p{font-size:24px;font-weight:600;color:#FBFBFD;white-space:nowrap}
+.bar.ny{background:#0F1B2D}
+.bar.as{background:#2747F0}
+.track.none{background:#F5F6F8;border:3px dashed #B9C1CE;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.track.none p{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:44px;font-weight:700;color:#C2352B}
+.ax{align-items:flex-start}
+.axis{position:relative;width:1324px;height:34px}
+.axis p{position:absolute;top:0;width:80px;text-align:center;font-size:24px;color:#566276}
+/* cost flow */
+.flow3{display:flex;gap:40px;align-items:stretch}
+.flow3 .src{width:470px}
+.flow3 .end{width:520px;background:#0F1B2D}
+.flow3 .end h3{color:#F5F6F8}
+.flow3 .end .body{color:#C5CEDC}
+.flow3 .end .tag{color:#9FB0FF}
+.asks{flex:1;display:flex;flex-direction:column;gap:20px}
+.ask{flex:1;background:#E7EBFF;border-radius:20px;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ask .body{font-size:28px;color:#28344A}
+/* product slides */
+.split{display:flex;gap:112px;align-items:flex-start}
+.col{width:760px;height:782px;display:flex;flex-direction:column;justify-content:space-between}
+.pts{display:flex;flex-direction:column}
+.pt{font-size:32px;line-height:1.34;color:#3D4A5E;border-top:2px solid #D3D9E3;padding:24px 0}
+.phones{display:flex;gap:48px}
+.phones.one{width:792px;justify-content:center}
+.phone{box-sizing:border-box;width:372px;height:782px;border:10px solid #0F1B2D;border-radius:52px;overflow:hidden;background:#F5F6F8}
+.phone img{width:352px;height:762px;object-fit:cover;display:block}
+/* story */
+.fan{display:flex;gap:48px;align-items:stretch}
+.fan .src{width:500px;justify-content:center}
+.grid4{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid4 .card{padding:34px 36px;gap:12px}
+.grid4 .body{font-size:28px;line-height:1.36}
+/* sync numbers */
+.nums{display:flex;flex-direction:column}
+.nrow{display:flex;align-items:center;gap:36px;border-top:2px solid #D3D9E3;padding:16px 0}
+.nrow .big{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1;letter-spacing:-2px;width:130px;color:#0F1B2D}
+.nrow.hi .big{color:#2747F0}
+.nrow .body{flex:1}
+/* lists */
+.lists{display:flex;gap:44px}
+.lcol{flex:1;display:flex;flex-direction:column}
+.li{font-size:24px;line-height:1.38;color:#3D4A5E;border-top:2px solid #D3D9E3;padding:16px 0}
+.lim .li{font-size:28px;padding:20px 0}
+.lim{gap:72px}
+.toc{display:flex;flex-direction:column;gap:14px}
+.toc .body{color:#28344A}
+/* appendix */
+.tb{width:1664px;font-size:24px;line-height:1.36;color:#28344A;font-family:'Hanken Grotesk',Arial,sans-serif}
+.tb th{text-align:left;font-weight:700;color:#0F1B2D;background:#E7EBFF}
+.six{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.cell{background:#FDFDFE;border-radius:20px;padding:30px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;min-height:236px}
+.cell h3{font-size:36px}
+.cell .tag{margin:0;color:#2747F0}
+.cell.hi{background:#0F1B2D}
+.cell.hi h3{color:#F5F6F8}
+.cell.hi .small{color:#C5CEDC}
+.cell.hi .tag{color:#9FB0FF}
+.rules{display:flex;gap:44px;margin-top:36px}
+.rules .small{flex:1;color:#28344A;border-top:2px solid #D3D9E3;padding-top:18px}
+
+
+/* web viewer: top bar and fit-to-width */
+.vbar{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#0F1B2D;color:#F5F6F8;font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.vbar b{margin-right:auto;font-weight:700}
+.vbar a{color:#0F1B2D;background:#F5F6F8;text-decoration:none;padding:7px 12px;border-radius:9px;white-space:nowrap}
+.vbar a.p{background:#2747F0;color:#FBFBFD}
+.deck{padding:16px 0}
+@media print{.vbar{display:none}.deck{zoom:1!important;padding:0}}
+</style></head><body>
+<div class="vbar"><b>Relay · Case study deck</b><a class="p" href="/relay/">Open the prototype</a><a href="/assets/relay/Relay-deck-EN.pdf" download>Download PDF</a><a href="/relay/deck-zh/">中文版</a></div>
+<div class="deck">
+<section id="cover" class="dark" data-transition="fade">
+<div class="mark"><div class="dot"></div><p>Relay</p></div>
+<div class="grow"></div>
+<h1>The sync meeting, without the meeting.</h1>
+<p class="lede cov">A working prototype for cross-functional workflow at a three-city investment firm.</p>
+<div class="grow"></div>
+<p class="small">Final-round case study · Atticus · December 2026</p>
+</section>
+<section id="hours" data-transition="fade">
+<p class="eyebrow">The setting</p>
+<h2>Three cities, five functions, and no shared working hours.</h2>
+<div class="chart">
+<div class="crow"><div class="clab"><h3>New York</h3><p class="small">Investing, content, events</p></div><div class="track"><div class="bar ny" style="left:496px;width:496px"><p>09:00 to 18:00 in New York</p></div></div></div>
+<div class="crow"><div class="clab"><h3>Shanghai · Beijing</h3><p class="small">Capital formation, operations</p></div><div class="track"><div class="bar as" style="left:0px;width:276px"><p>until 18:00 local</p></div><div class="bar as" style="left:1103px;width:221px"><p>from 09:00</p></div></div></div>
+<div class="crow"><div class="clab"><h3>Both at work</h3></div><div class="track none"><p>0 hours</p></div></div>
+<div class="crow ax"><div class="clab"><p class="small">New York time</p></div><div class="axis"><p style="left:0px;text-align:left">00</p><p style="left:291px">06</p><p style="left:622px">12</p><p style="left:953px">18</p><p style="left:1244px;text-align:right">24</p></div></div>
+</div>
+<p class="body wide">When New York starts its day, Shanghai and Beijing finished theirs four hours earlier. When New York stops, Asia is still two hours from starting.</p>
+<div class="foot"><p>Working day taken as 09:00 to 18:00 local. New York standard time (UTC−5) against UTC+8; in summer both gaps are three hours.</p><div class="pg"></div></div>
+</section>
+<section id="today" data-transition="fade">
+<p class="eyebrow">How it works today</p>
+<h2>So the firm stays aligned the slow way: by meeting and by asking.</h2>
+<div class="grow"></div>
+<div class="two">
+<div class="card"><p class="tag">How the firm syncs</p><h3>Updates wait for a call.</h3><p class="body">Calls take everyone’s time, and across three cities not everyone can join.</p></div>
+<div class="card"><p class="tag">How knowledge moves</p><h3>Material comes by request.</h3><p class="body">Content, events and fundraising each depend on what the investment team knows, so they ask for it, one message at a time.</p></div>
+</div>
+<div class="foot"><p>Source: conversations with the team during the interview process.</p><div class="pg"></div></div>
+</section>
+<section id="cost" data-transition="fade">
+<p class="eyebrow">The cost</p>
+<h2>The same question gets answered again and again.</h2>
+<div class="grow"></div>
+<div class="flow3">
+<div class="card src"><p class="tag">One event</p><h3>A founder call, with one investor on it.</h3><p class="body">What was said lives in that person’s notes and memory.</p></div>
+<div class="asks">
+<div class="ask"><p class="who">Content</p><p class="body">asks, for a letter going out this week</p></div>
+<div class="ask"><p class="who">Capital formation</p><p class="body">asks, for an LP meeting, from another time zone</p></div>
+<div class="ask"><p class="who">Events</p><p class="body">asks, for a dinner next month</p></div>
+</div>
+<div class="card end"><p class="tag">The result</p><h3>Three interruptions of the firm’s scarcest attention.</h3><p class="body">And possibly three slightly different answers.</p></div>
+</div>
+<div class="foot"><p>Illustrative, based on the pattern the team described.</p><div class="pg"></div></div>
+</section>
+<section id="principle" class="accent" data-transition="fade">
+<p class="eyebrow">The principle</p>
+<div class="grow"></div>
+<h1>A firm should only have to answer a question once.</h1>
+<div class="grow"></div>
+</section>
+<section id="what" data-transition="fade">
+<p class="eyebrow">The product</p>
+<h2>Relay turns one person’s update into everyone else’s morning.</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">Capture</p><p class="body">Paste call notes or an email as they are. Relay pulls out the facts and keeps the source.</p></div>
+<div class="step"><p class="num">Route</p><p class="body">Each fact goes to the people whose work it touches, ready when their day starts.</p></div>
+<div class="step"><p class="num">Reuse</p><p class="body">Wording is signed off once. After that, every function uses it without asking.</p></div>
+</div>
+<div class="foot"><p>Relay · case study</p><div class="pg"></div></div>
+</section>
+<section id="capture" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">Capture</p><h2 class="h2s">Paste raw notes, and Relay finds what changed.</h2></div>
+<div class="pts"><p class="pt">No form and no tags. The notes go in exactly as they were written.</p><p class="pt">New facts are set against what the firm already knew, so a changed number is caught.</p><p class="pt">Anything confidential is marked partner-only before it goes anywhere.</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/en/add-compose.png" alt="Relay screen where an investor pastes raw founder call notes"></div><div class="phone"><img src="/assets/relay/en/add-replaces.png" alt="Relay screen showing which known facts the new notes replace and which signed-off wording is now out of date"></div></div>
+</div>
+<div class="foot"><p>Screens from the working prototype. Firm, people and numbers are fictional sample data.</p><div class="pg"></div></div>
+</section>
+<section id="route" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">Route</p><h2 class="h2s">Each person opens to what touches their work, and why.</h2></div>
+<div class="pts"><p class="pt">Nobody is pinged at midnight. The update waits at the top of each person’s day.</p><p class="pt">Every item says why it reached you, in one line.</p><p class="pt">A draft that quotes an outdated line is flagged before it ships.</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/en/add-routes.png" alt="Relay screen listing the four colleagues an update goes to, each with a reason"></div><div class="phone"><img src="/assets/relay/en/iris-flag.png" alt="Relay home screen for the content lead, with her year-end letter flagged as using an outdated line"></div></div>
+</div>
+<div class="foot"><p>Screens from the working prototype. Firm, people and numbers are fictional sample data.</p><div class="pg"></div></div>
+</section>
+<section id="ask" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">Ask</p><h2 class="h2s">Anyone can ask the firm and see what may leave the building.</h2></div>
+<div class="pts"><p class="pt">Answers come from what colleagues already wrote, each with its source.</p><p class="pt">Every answer says whether the wording is cleared for outside use.</p><p class="pt">Partner-only material stays closed. You learn that it exists and who to ask.</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/en/iris-ask.png" alt="Relay answer to a question about public wording, showing the outdated line, the new draft and its source"></div><div class="phone"><img src="/assets/relay/en/iris-locked.png" alt="Relay answer saying a valuation record exists but is partner-only"></div></div>
+</div>
+<div class="foot"><p>Screens from the working prototype. Firm, people and numbers are fictional sample data.</p><div class="pg"></div></div>
+</section>
+<section id="reuse" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">Reuse</p><h2 class="h2s">One sign-off, and every function uses the same words.</h2></div>
+<div class="pts"><p class="pt">Relay drafts the corrected wording and puts it next to the evidence.</p><p class="pt">The investor signs off once, in one tap.</p><p class="pt">Content and capital formation both receive it, ready to drop into their drafts.</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/en/marcus-signoff.png" alt="Relay screen where the investor signs off new wording drafted from his call notes"></div><div class="phone"><img src="/assets/relay/en/vivian-ready.png" alt="Relay home screen for capital formation showing the corrected, signed-off wording ready for her one-pager"></div></div>
+</div>
+<div class="foot"><p>Screens from the working prototype. Firm, people and numbers are fictional sample data.</p><div class="pg"></div></div>
+</section>
+<section id="story" data-transition="fade">
+<p class="eyebrow">One update, end to end</p>
+<h2>One founder call served four people without a meeting.</h2>
+<div class="grow"></div>
+<div class="fan">
+<div class="card src dk"><p class="tag">New York, after a call</p><h3>An investor pastes his notes.</h3><p class="body">Pilots, revenue, travel plans and a confidential round.</p></div>
+<div class="grid4">
+<div class="card"><p class="who">Content</p><p class="body">Her letter was flagged before it shipped. The corrected line arrived after one sign-off.</p></div>
+<div class="card"><p class="who">Capital formation</p><p class="body">Landing in Singapore, she found the signed-off line waiting for her LP meeting.</p></div>
+<div class="card"><p class="who">Events</p><p class="body">His open question about dinner speakers was answered by the same notes.</p></div>
+<div class="card"><p class="who">Managing partner</p><p class="body">The upcoming round was queued as a decision and kept partner-only.</p></div>
+</div>
+</div>
+<div class="foot"><p>Sample scenario from the prototype’s guided tour. Firm, people and numbers are fictional.</p><div class="pg"></div></div>
+</section>
+<section id="sync" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">The weekly sync</p><h2 class="h2s">What is left for a live call is only what deserves one.</h2></div>
+<div class="nums">
+<div class="nrow"><p class="big">14</p><p class="body">items that would have been on the weekly call</p></div>
+<div class="nrow"><p class="big">7</p><p class="body">already settled in Relay</p></div>
+<div class="nrow"><p class="big">4</p><p class="body">one tap from done, each with a named owner</p></div>
+<div class="nrow hi"><p class="big">3</p><p class="body">decisions worth talking about live</p></div>
+</div></div>
+<div class="phones one"><div class="phone"><img src="/assets/relay/en/agenda.png" alt="Relay weekly sync screen: three items to discuss live, four one tap away, seven already settled"></div></div>
+</div>
+<div class="foot"><p>Counts from the prototype’s sample week, after the scenario on the previous slide. Sample data, not a measured result.</p><div class="pg"></div></div>
+</section>
+<section id="trust" data-transition="fade">
+<p class="eyebrow">Why it can be trusted</p>
+<h2>People stay in charge of every word that leaves the firm.</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">Drafts, never sends</p><p class="body">Relay prepares wording. A named person signs it off before anyone uses it outside.</p></div>
+<div class="step"><p class="num">Partner-only stays so</p><p class="body">Valuations, round terms and candid risks are visible to partners and deal leads, and to nobody else.</p></div>
+<div class="step"><p class="num">Every fact has a source</p><p class="body">Each line links back to the passage it came from, with who wrote it and when.</p></div>
+</div>
+<div class="foot"><p>Relay · case study</p><div class="pg"></div></div>
+</section>
+<section id="real" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">Where it stands</p><h2 class="h2s">It runs today on a phone, in English and Chinese.</h2></div>
+<div class="lists">
+<div class="lcol"><p class="tag">Works in the prototype</p><p class="li">The full loop: post, route, ask, sign off, reuse</p><p class="li">Seven seats, each with its own view and access</p><p class="li">One tap between English and Chinese</p></div>
+<div class="lcol"><p class="tag">Not built yet</p><p class="li">Links to email, chat and meeting notes; updates are pasted in</p><p class="li">Shared state across devices; each browser keeps its own copy</p><p class="li">Live AI reading of free text is wired in but not yet tested end to end; sample updates are pre-read</p></div>
+</div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/en/today-elena.png" alt="Relay home screen in English for the managing partner"></div><div class="phone"><img src="/assets/relay/en/today-zh.png" alt="The same Relay home screen in Chinese"></div></div>
+</div>
+<div class="foot"><p>Screens from the working prototype. Firm, people and numbers are fictional sample data.</p><div class="pg"></div></div>
+</section>
+<section id="rollout" data-transition="fade">
+<p class="eyebrow">The plan</p>
+<h2>The first 30 days prove one workflow before connecting anything.</h2>
+<div class="grow"></div>
+<div class="three plan">
+<div class="step"><p class="num">Days 1 to 30</p><p class="body">One workflow on real material: investment updates feeding content. Paste-in only. Record the baseline.</p></div>
+<div class="step"><p class="num">Days 31 to 60</p><p class="body">Connect what the team already uses for notes and email. Add capital formation and events.</p></div>
+<div class="step"><p class="num">Days 61 to 90</p><p class="body">Add operations handoffs. Run the weekly sync from Relay. Decide what to build and what to buy.</p></div>
+</div>
+<div class="measure"><p class="tag">What we would measure</p><p class="body">Time from a question to a usable answer · Hours of sync meetings each week · Repeat questions reaching investors</p></div>
+<div class="foot"><p>Baselines come first. No improvement is claimed until it is measured.</p><div class="pg"></div></div>
+</section>
+<section id="close" class="dark" data-transition="fade">
+<div class="mark"><div class="dot"></div><p>Relay</p></div>
+<div class="grow"></div>
+<h1>Answer it once. Everyone wakes up to it.</h1>
+<p class="lede cov">The prototype link is shared alongside this deck. It opens on a phone, with a 60-second tour.</p>
+<div class="grow"></div>
+<p class="small">Atticus · December 2026</p>
+</section>
+<section id="appendix" class="soft" data-transition="fade">
+<p class="eyebrow">Appendix</p>
+<h2>How Relay works underneath.</h2>
+<div class="grow"></div>
+<div class="toc">
+<p class="body">A1 · The records it keeps</p>
+<p class="body">A2 · What happens to an update</p>
+<p class="body">A3 · Who can see what</p>
+<p class="body">A4 · How a question is answered</p>
+<p class="body">A5 · What the model does, what rules do, what people do</p>
+<p class="body">A6 · Prototype scope and known limits</p>
+</div>
+<div class="foot"><p>Relay · case study</p><div class="pg"></div></div>
+</section>
+<section id="a-data" data-transition="fade">
+<p class="eyebrow">A1 · Data model</p>
+<h2 class="h2a">Four record types hold the firm’s memory, and handoffs move the work.</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:13%">Record</th><th style="width:25%">What it is</th><th style="width:34%">Main fields</th><th style="width:28%">Goes out of date when</th></tr><tr><td><b>Source</b></td><td>A pasted update, split into passages</td><td>Author, time, topic; each passage has a sensitivity level</td><td>Never. It is the evidence</td></tr><tr><td><b>Fact</b></td><td>One claim drawn from one passage</td><td>Topic, key, value, as-of time, source passage, sensitivity, status</td><td>A newer fact with the same topic and key has a different value</td></tr><tr><td><b>Answer</b></td><td>Wording the firm has agreed to use</td><td>Question, text, cited passages, facts it rests on, audience, approver, status</td><td>A fact it rests on is replaced</td></tr><tr><td><b>Work</b></td><td>A draft that uses an answer</td><td>Owner, answer used, due date</td><td>The answer it uses goes out of date</td></tr><tr><td><b>Handoff</b></td><td>A request from one person to another</td><td>Kind (sign-off, question, task, decision), from, to, status, what it unblocks</td><td>It is closed</td></tr></table>
+<div class="foot"><p>The chain Source → Fact → Answer → Work is what lets one changed number flag every draft that quotes it.</p><div class="pg"></div></div>
+</section>
+<section id="a-pipe" data-transition="fade">
+<p class="eyebrow">A2 · Update pipeline</p>
+<h2 class="h2a">An update passes six steps, and its author confirms before anything posts.</h2>
+<div class="grow"></div>
+<div class="six">
+<div class="cell"><p class="tag">1 · Rules</p><h3>Split</h3><p class="small">The text is cut into passages, one per paragraph.</p></div>
+<div class="cell"><p class="tag">2 · Model</p><h3>Read</h3><p class="small">Facts are extracted with a key, a value, a sensitivity level and their passage. Colleagues are proposed with a reason.</p></div>
+<div class="cell"><p class="tag">3 · Rules</p><h3>Check</h3><p class="small">Output is clamped to known topics, known people, valid levels and real passages.</p></div>
+<div class="cell"><p class="tag">4 · Rules</p><h3>Compare</h3><p class="small">Same topic and key with a new value replaces the old fact. Answers resting on it go out of date; drafts using them are flagged.</p></div>
+<div class="cell"><p class="tag">5 · Rules</p><h3>Route</h3><p class="small">Owners of flagged drafts, the approver, people with open questions on the topic, and the proposed colleagues.</p></div>
+<div class="cell hi"><p class="tag">6 · Person</p><h3>Confirm</h3><p class="small">The author reviews, can change any sensitivity level, then posts.</p></div>
+</div>
+<div class="foot"><p>In the prototype, sample updates are pre-read, and replacement wording is templated from the new facts.</p><div class="pg"></div></div>
+</section>
+<section id="a-access" data-transition="fade">
+<p class="eyebrow">A3 · Access</p>
+<h2 class="h2a">Sensitivity is set per passage and applied before any model sees the text.</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:20%">Level</th><th style="width:26%">Meaning</th><th style="width:22%">Who sees it</th><th style="width:32%">Typical content</th></tr><tr><td><b>1 · Outside OK</b></td><td>Safe to say outside the firm</td><td>Everyone</td><td>Public thesis, shipped features, event dates</td></tr><tr><td><b>2 · Internal</b></td><td>For staff only</td><td>Everyone</td><td>Customer counts, revenue, LP conversations</td></tr><tr><td><b>3 · Partner only</b></td><td>Restricted</td><td>Partners and deal leads</td><td>Valuations, round terms, candid risks</td></tr></table>
+<div class="rules">
+<p class="small"><b>Before the model.</b> A question is answered only from records the asking seat may read; restricted records are never sent.</p>
+<p class="small"><b>Existence, not content.</b> A seat can learn that a partner-only record exists and who owns it.</p>
+<p class="small"><b>Routing.</b> A partner-only reason is never delivered to a seat below that level.</p>
+</div>
+<div class="foot"><p>Levels are proposed on reading and can be changed by the author before posting.</p><div class="pg"></div></div>
+</section>
+<section id="a-ask" data-transition="fade">
+<p class="eyebrow">A4 · Answering</p>
+<h2 class="h2a">A question resolves in a fixed order, and the model writes only where synthesis is needed.</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:9%">Order</th><th style="width:31%">If the records hold</th><th style="width:42%">Relay returns</th><th style="width:18%">Done by</th></tr><tr><td>1</td><td>A signed-off answer that matches</td><td>That wording, its sources and whether it is cleared for outside use</td><td>Rules</td></tr><tr><td>2</td><td>A signed-off answer that is out of date or pending</td><td>A warning, the drafted replacement and who holds it</td><td>Rules</td></tr><tr><td>3</td><td>Facts the seat may read</td><td>A summary with a source for each fact, marked not signed off</td><td>Model, or rules without one</td></tr><tr><td>4</td><td>Only partner-only records</td><td>That a record exists and who owns it</td><td>Rules</td></tr><tr><td>5</td><td>Nothing</td><td>The likeliest owner and a ready-to-send question; the reply is saved</td><td>Rules, then a person</td></tr></table>
+<div class="foot"><p>Matching is keyword overlap with a short English and Chinese synonym list. A model answer with no valid citation is labelled unverified.</p><div class="pg"></div></div>
+</section>
+<section id="a-split" data-transition="fade">
+<p class="eyebrow">A5 · Division of labour</p>
+<h2 class="h2a">The model reads and drafts, rules compare and route, and people approve.</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">Model</p><p class="body">Reads messy text. Extracts facts. Proposes sensitivity and who should know. Writes a summary from facts.</p></div>
+<div class="step"><p class="num">Rules</p><p class="body">Compare values. Mark answers out of date. Flag drafts. Route. Enforce access. Run every status change.</p></div>
+<div class="step"><p class="num">People</p><p class="body">Confirm an update before it posts. Sign off wording. Answer what nobody has written down. Decide.</p></div>
+</div>
+<div class="foot"><p>Comparisons and permissions never depend on a model, so the same input gives the same result.</p><div class="pg"></div></div>
+</section>
+<section id="a-limits" data-transition="fade">
+<p class="eyebrow">A6 · Scope</p>
+<h2 class="h2a">The prototype proves the loop, and these parts are still open.</h2>
+<div class="grow"></div>
+<div class="two lim">
+<div class="lcol"><p class="li">All data is fictional sample data; no firm material is used.</p><p class="li">State is kept in each browser. There is no shared backend yet.</p><p class="li">Updates are pasted in. Nothing is connected to email, chat or meeting notes.</p><p class="li">Live model reading runs only when the page is opened inside Claude, and that path is not yet tested end to end.</p></div>
+<div class="lcol"><p class="li">Matching is keyword-based and sized for a small record set.</p><p class="li">Replacement wording is templated from the new facts.</p><p class="li">Working hours are fixed at 09:00 to 18:00 local; weekends and holidays are ignored.</p><p class="li">There is no audit log of who approved what, beyond the record itself.</p></div>
+</div>
+<div class="foot"><p>Relay · case study</p><div class="pg"></div></div>
+</section>
+
+</div>
+<script>function fit(){var w=document.documentElement.clientWidth;document.querySelector(".deck").style.zoom=Math.min(1,(w-(w>700?48:0))/1920)}addEventListener("resize",fit);fit()</script>
+</body></html>

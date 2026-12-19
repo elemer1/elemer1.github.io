@@ -1,0 +1,383 @@
+---
+title: "Relay · 案例 deck（中文版）"
+permalink: /relay/deck-zh/
+listed: false
+---
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Relay · 案例 deck（中文版）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&family=Bricolage+Grotesque:wght@400..800&display=swap">
+<style>
+@page{size:1920px 1080px;margin:0}
+html,body{margin:0;background:#5A6070}
+body{counter-reset:page}
+section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;break-after:page;margin:0 auto 24px}
+@media print{section{margin:0} html,body{background:none}}
+aside{display:none}
+/* Relay 中文版: ink #0F1B2D, paper #F5F6F8, cobalt #2747F0. Scale 120 / 72 / 44 / 32 / 24. Noto Sans SC for text, Bricolage for numerals and the mark. */
+section{padding:128px 128px 160px;background:#F5F6F8;color:#0F1B2D;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;display:flex;flex-direction:column;counter-increment:page}
+section.dark{background:#0F1B2D;color:#F5F6F8;padding:128px}
+section.accent{background:#2747F0;color:#FBFBFD;padding:128px}
+section.soft{background:#E7EBFF}
+p{margin:0}
+h1{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:120px;line-height:1.18;font-weight:700;letter-spacing:0;margin:0;width:1500px}
+h2{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:72px;line-height:1.25;font-weight:700;letter-spacing:0;margin:0;width:1664px}
+h2.h2s{font-size:60px;line-height:1.3;width:760px}
+h2.h2a{font-size:60px;line-height:1.3;width:1560px}
+h3{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:44px;line-height:1.3;font-weight:700;letter-spacing:0;margin:0}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#2747F0;margin:0 0 32px}
+.dark .eyebrow{color:#9FB0FF}
+.accent .eyebrow{color:#DCE2FF}
+.body{font-size:32px;line-height:1.55;color:#3D4A5E}
+.small{font-size:24px;line-height:1.55;color:#566276}
+.dark .small{color:#A9B4C6}
+.lede{font-size:44px;line-height:1.45;color:#3D4A5E}
+.dark .lede{color:#C5CEDC}
+.cov{margin-top:48px;width:1440px}
+.wide{width:1500px;margin-top:44px}
+.grow{flex:1}
+.tag{font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#566276;margin:0 0 20px}
+.mark{display:flex;align-items:center;gap:16px}
+.mark .dot{width:22px;height:22px;border-radius:11px;background:#8FA3FF}
+.mark p{font-family:'Bricolage Grotesque','Noto Sans SC',Arial,sans-serif;font-size:44px;font-weight:700;letter-spacing:-1px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.foot p{font-size:24px;line-height:1.3;color:#566276}
+.foot .pg{font-size:24px;color:#566276;font-weight:600}
+.pg::after{content:counter(page)}
+/* cards and rows */
+.card{background:#FDFDFE;border-radius:24px;padding:44px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
+.card.dk{background:#0F1B2D}
+.card.dk h3{color:#F5F6F8}
+.card.dk .body{color:#C5CEDC}
+.card.dk .tag{color:#9FB0FF}
+.two{display:flex;gap:48px}
+.two .card{flex:1;min-height:360px}
+.three{display:flex;gap:64px}
+.step{flex:1;border-top:3px solid #0F1B2D;padding-top:28px;display:flex;flex-direction:column;gap:18px}
+.num{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:44px;font-weight:700;line-height:1.3;letter-spacing:0;color:#2747F0}
+.who{font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2747F0}
+.plan{margin-bottom:44px}
+.measure{border-top:2px solid #D3D9E3;padding-top:28px}
+/* hours chart */
+.chart{margin-top:56px;display:flex;flex-direction:column;gap:18px}
+.crow{display:flex;gap:40px;align-items:center}
+.clab{width:300px;display:flex;flex-direction:column;gap:4px}
+.clab h3{font-size:32px;letter-spacing:0}
+.track{position:relative;width:1324px;height:76px;background:#E6E9EF;border-radius:12px}
+.bar{position:absolute;top:0;height:76px;border-radius:12px;display:flex;align-items:center;padding:0 22px;box-sizing:border-box}
+.bar p{font-size:24px;font-weight:600;color:#FBFBFD;white-space:nowrap}
+.bar.ny{background:#0F1B2D}
+.bar.as{background:#2747F0}
+.track.none{background:#F5F6F8;border:3px dashed #B9C1CE;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.track.none p{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;font-size:44px;font-weight:700;color:#C2352B}
+.ax{align-items:flex-start}
+.axis{position:relative;width:1324px;height:34px}
+.axis p{position:absolute;top:0;width:80px;text-align:center;font-size:24px;color:#566276}
+/* cost flow */
+.flow3{display:flex;gap:40px;align-items:stretch}
+.flow3 .src{width:470px}
+.flow3 .end{width:520px;background:#0F1B2D}
+.flow3 .end h3{color:#F5F6F8}
+.flow3 .end .body{color:#C5CEDC}
+.flow3 .end .tag{color:#9FB0FF}
+.asks{flex:1;display:flex;flex-direction:column;gap:20px}
+.ask{flex:1;background:#E7EBFF;border-radius:20px;padding:26px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.ask .body{font-size:28px;line-height:1.5;color:#28344A}
+/* product slides */
+.split{display:flex;gap:112px;align-items:flex-start}
+.col{width:760px;height:782px;display:flex;flex-direction:column;justify-content:space-between}
+.pts{display:flex;flex-direction:column}
+.pt{font-size:32px;line-height:1.5;color:#3D4A5E;border-top:2px solid #D3D9E3;padding:24px 0}
+.phones{display:flex;gap:48px}
+.phones.one{width:792px;justify-content:center}
+.phone{box-sizing:border-box;width:372px;height:782px;border:10px solid #0F1B2D;border-radius:52px;overflow:hidden;background:#F5F6F8}
+.phone img{width:352px;height:762px;object-fit:cover;display:block}
+/* story */
+.fan{display:flex;gap:48px;align-items:stretch}
+.fan .src{width:500px;justify-content:center}
+.grid4{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid4 .card{padding:34px 36px;gap:12px}
+.grid4 .body{font-size:28px;line-height:1.5}
+/* sync numbers */
+.nums{display:flex;flex-direction:column}
+.nrow{display:flex;align-items:center;gap:36px;border-top:2px solid #D3D9E3;padding:16px 0}
+.nrow .big{font-family:'Bricolage Grotesque','Noto Sans SC',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1;letter-spacing:-2px;width:130px;color:#0F1B2D}
+.nrow.hi .big{color:#2747F0}
+.nrow .body{flex:1}
+/* lists */
+.lists{display:flex;gap:44px}
+.lcol{flex:1;display:flex;flex-direction:column}
+.li{font-size:24px;line-height:1.55;color:#3D4A5E;border-top:2px solid #D3D9E3;padding:16px 0}
+.lim .li{font-size:28px;padding:20px 0}
+.lim{gap:72px}
+.toc{display:flex;flex-direction:column;gap:14px}
+.toc .body{color:#28344A}
+/* appendix */
+.tb{width:1664px;font-size:24px;line-height:1.5;color:#28344A;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif}
+.tb th{text-align:left;font-weight:700;color:#0F1B2D;background:#E7EBFF}
+.six{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.cell{background:#FDFDFE;border-radius:20px;padding:30px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;min-height:236px}
+.cell h3{font-size:36px}
+.cell .tag{margin:0;color:#2747F0}
+.cell.hi{background:#0F1B2D}
+.cell.hi h3{color:#F5F6F8}
+.cell.hi .small{color:#C5CEDC}
+.cell.hi .tag{color:#9FB0FF}
+.rules{display:flex;gap:44px;margin-top:36px}
+.rules .small{flex:1;color:#28344A;border-top:2px solid #D3D9E3;padding-top:18px}
+
+
+/* web viewer: top bar and fit-to-width */
+.vbar{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#0F1B2D;color:#F5F6F8;font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+.vbar b{margin-right:auto;font-weight:700}
+.vbar a{color:#0F1B2D;background:#F5F6F8;text-decoration:none;padding:7px 12px;border-radius:9px;white-space:nowrap}
+.vbar a.p{background:#2747F0;color:#FBFBFD}
+.deck{padding:16px 0}
+@media print{.vbar{display:none}.deck{zoom:1!important;padding:0}}
+</style></head><body>
+<div class="vbar"><b>Relay · 案例 deck</b><a class="p" href="/relay/">打开原型</a><a href="/assets/relay/Relay-deck-ZH.pdf" download>下载 PDF</a><a href="/relay/deck/">English</a></div>
+<div class="deck">
+<section id="cover" class="dark" lang="zh-CN" data-transition="fade">
+<div class="mark"><div class="dot"></div><p>Relay</p></div>
+<div class="grow"></div>
+<h1>同步会，但不用开会。</h1>
+<p class="lede cov">一个可运行的原型，为横跨三座城市的投资机构理顺跨职能协作。</p>
+<div class="grow"></div>
+<p class="small">终面案例 · Atticus · 2026 年 12 月</p>
+</section>
+<section id="hours" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">背景</p>
+<h2>三座城市、五个职能，没有一小时的共同工作时间。</h2>
+<div class="chart">
+<div class="crow"><div class="clab"><h3>纽约</h3><p class="small">投资、内容、活动</p></div><div class="track"><div class="bar ny" style="left:496px;width:496px"><p>纽约 09:00–18:00</p></div></div></div>
+<div class="crow"><div class="clab"><h3>上海 · 北京</h3><p class="small">募资、运营</p></div><div class="track"><div class="bar as" style="left:0px;width:276px"><p>当地 18:00 前</p></div><div class="bar as" style="left:1103px;width:221px"><p>当地 09:00 起</p></div></div></div>
+<div class="crow"><div class="clab"><h3>两地都在岗</h3></div><div class="track none"><p>0 小时</p></div></div>
+<div class="crow ax"><div class="clab"><p class="small">纽约时间</p></div><div class="axis"><p style="left:0px;text-align:left">00</p><p style="left:291px">06</p><p style="left:622px">12</p><p style="left:953px">18</p><p style="left:1244px;text-align:right">24</p></div></div>
+</div>
+<p class="body wide">纽约上班时，上海和北京已经下班四个小时；纽约下班时，亚洲还要两个小时才上班。</p>
+<div class="foot"><p>工作时间按当地 09:00–18:00 计；纽约为冬令时（UTC−5），对比 UTC+8。夏令时期间，两段间隔均为三小时。</p><div class="pg"></div></div>
+</section>
+<section id="today" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">现状</p>
+<h2>于是公司只能用慢办法保持同步：<br>开会，以及找人要。</h2>
+<div class="grow"></div>
+<div class="two">
+<div class="card"><p class="tag">怎么同步</p><h3>更新要等开会。</h3><p class="body">开会占用所有人的时间，而且三地的人很难凑齐。</p></div>
+<div class="card"><p class="tag">知识怎么流动</p><h3>资料靠人去要。</h3><p class="body">内容、活动和募资都依赖投资团队掌握的信息，只能一条一条私信去问。</p></div>
+</div>
+<div class="foot"><p>来源：面试过程中与团队的交流。</p><div class="pg"></div></div>
+</section>
+<section id="cost" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">代价</p>
+<h2>同一个问题，被反复回答。</h2>
+<div class="grow"></div>
+<div class="flow3">
+<div class="card src"><p class="tag">一件事</p><h3>一通创始人电话，<br>一位投资人在场。</h3><p class="body">谈了什么，只存在于他的笔记和记忆里。</p></div>
+<div class="asks">
+<div class="ask"><p class="who">内容</p><p class="body">来问，为了本周要发的信</p></div>
+<div class="ask"><p class="who">募资</p><p class="body">来问，为了一场 LP 会议，而且隔着时差</p></div>
+<div class="ask"><p class="who">活动</p><p class="body">来问，为了下个月的晚宴</p></div>
+</div>
+<div class="card end"><p class="tag">结果</p><h3>最稀缺的注意力，<br>被打断了三次。</h3><p class="body">而且三个人拿到的说法可能还不一样。</p></div>
+</div>
+<div class="foot"><p>示意，基于团队描述的情况。</p><div class="pg"></div></div>
+</section>
+<section id="principle" class="accent" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">原则</p>
+<div class="grow"></div>
+<h1>一个问题，<br>公司只该回答一次。</h1>
+<div class="grow"></div>
+</section>
+<section id="what" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">产品</p>
+<h2>Relay 把一个人的更新，<br>变成其他人的早晨简报。</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">采集</p><p class="body">原样粘贴通话纪要或邮件。Relay 提取其中的事实，并保留出处。</p></div>
+<div class="step"><p class="num">分发</p><p class="body">每条事实送到工作受影响的人手上，在对方一天开始时出现。</p></div>
+<div class="step"><p class="num">复用</p><p class="body">表述只确认一次。之后各职能直接使用，不用再问。</p></div>
+</div>
+<div class="foot"><p>Relay · 案例研究</p><div class="pg"></div></div>
+</section>
+<section id="capture" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">采集</p><h2 class="h2s">粘贴原始纪要，<br>Relay 找出变化。</h2></div>
+<div class="pts"><p class="pt">不用填表，不用打标签，纪要原样放进来。</p><p class="pt">新事实会和公司已知的信息比对，数字变了能被发现。</p><p class="pt">保密内容在发出之前，就被标为仅合伙人可见。</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/zh/add-compose.png" alt="Relay 界面：投资人粘贴创始人通话的原始纪要"></div><div class="phone"><img src="/assets/relay/zh/add-replaces.png" alt="Relay 界面：显示新纪要替换了哪些已知事实，以及哪些已确认的表述因此过时"></div></div>
+</div>
+<div class="foot"><p>截图来自可运行原型。公司、人物和数字均为虚构示例数据。</p><div class="pg"></div></div>
+</section>
+<section id="route" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">分发</p><h2 class="h2s">每个人一打开，<br>就看到与自己相关的事，<br>以及为什么。</h2></div>
+<div class="pts"><p class="pt">不会半夜打扰任何人，更新在每个人一天开始时出现在最上方。</p><p class="pt">每一条都用一句话说明为什么发给你。</p><p class="pt">引用了过时表述的稿子，在发出前就会被标出。</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/zh/add-routes.png" alt="Relay 界面：一条更新分发给四位同事，每人附一句理由"></div><div class="phone"><img src="/assets/relay/zh/iris-flag.png" alt="Relay 首页：内容负责人的年终信被标出引用了过时表述"></div></div>
+</div>
+<div class="foot"><p>截图来自可运行原型。公司、人物和数字均为虚构示例数据。</p><div class="pg"></div></div>
+</section>
+<section id="ask" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">提问</p><h2 class="h2s">任何人都能问公司，<br>并知道哪些可以对外说。</h2></div>
+<div class="pts"><p class="pt">答案来自同事已经写下的内容，每条都附出处。</p><p class="pt">每个答案都标明这套说法能否对外使用。</p><p class="pt">仅合伙人可见的内容保持关闭，你只知道它存在、该问谁。</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/zh/iris-ask.png" alt="Relay 回答“对外怎么说”的问题：显示过时表述、新草稿及其出处"></div><div class="phone"><img src="/assets/relay/zh/iris-locked.png" alt="Relay 回答：估值记录存在，但仅合伙人可见"></div></div>
+</div>
+<div class="foot"><p>截图来自可运行原型。公司、人物和数字均为虚构示例数据。</p><div class="pg"></div></div>
+</section>
+<section id="reuse" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">复用</p><h2 class="h2s">确认一次，<br>所有职能用同一套说法。</h2></div>
+<div class="pts"><p class="pt">Relay 起草修正后的表述，并把依据放在旁边。</p><p class="pt">投资负责人一键确认。</p><p class="pt">内容和募资同时收到，直接放进各自的稿子。</p></div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/zh/marcus-signoff.png" alt="Relay 界面：投资人确认根据他的纪要起草的新表述"></div><div class="phone"><img src="/assets/relay/zh/vivian-ready.png" alt="Relay 首页：募资负责人看到已确认的修正表述，可直接用于一页纸"></div></div>
+</div>
+<div class="foot"><p>截图来自可运行原型。公司、人物和数字均为虚构示例数据。</p><div class="pg"></div></div>
+</section>
+<section id="story" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">一条更新，从头到尾</p>
+<h2>一通创始人电话，不开会就服务了四个人。</h2>
+<div class="grow"></div>
+<div class="fan">
+<div class="card src dk"><p class="tag">纽约，通话结束后</p><h3>投资人贴上<br>他的纪要。</h3><p class="body">试点、收入、出行安排，还有一轮保密的融资。</p></div>
+<div class="grid4">
+<div class="card"><p class="who">内容</p><p class="body">她的信在发出前被标出，一次确认后拿到了修正后的表述。</p></div>
+<div class="card"><p class="who">募资</p><p class="body">在新加坡落地时，确认过的表述已经在等她的 LP 会议。</p></div>
+<div class="card"><p class="who">活动</p><p class="body">他关于晚宴嘉宾的未决问题，被同一份纪要回答了。</p></div>
+<div class="card"><p class="who">管理合伙人</p><p class="body">即将到来的融资轮被列为待决事项，仅合伙人可见。</p></div>
+</div>
+</div>
+<div class="foot"><p>原型导览中的示例场景。公司、人物和数字均为虚构。</p><div class="pg"></div></div>
+</section>
+<section id="sync" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">每周同步</p><h2 class="h2s">留给会议的，<br>只剩真正值得开会的事。</h2></div>
+<div class="nums">
+<div class="nrow"><p class="big">14</p><p class="body">原本要放进周会的事项</p></div>
+<div class="nrow"><p class="big">7</p><p class="body">已在 Relay 里解决</p></div>
+<div class="nrow"><p class="big">4</p><p class="body">只差一步确认，各有明确负责人</p></div>
+<div class="nrow hi"><p class="big">3</p><p class="body">值得当面讨论的决定</p></div>
+</div></div>
+<div class="phones one"><div class="phone"><img src="/assets/relay/zh/agenda.png" alt="Relay 本周同步界面：3 项需要当面谈，4 项只差一步确认，7 项已解决"></div></div>
+</div>
+<div class="foot"><p>数字来自原型的示例周，即上一页场景之后。为示例数据，不是实测结果。</p><div class="pg"></div></div>
+</section>
+<section id="trust" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">为什么可信</p>
+<h2>每一句对外的话，都由人来把关。</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">只起草，不发送</p><p class="body">Relay 准备表述，由具名负责人确认后，才能对外使用。</p></div>
+<div class="step"><p class="num">仅合伙人可见</p><p class="body">估值、融资条款和坦率的风险判断，只有合伙人和项目负责人能看到。</p></div>
+<div class="step"><p class="num">每条事实有出处</p><p class="body">每一行都链接回原文段落，写明是谁、什么时候写的。</p></div>
+</div>
+<div class="foot"><p>Relay · 案例研究</p><div class="pg"></div></div>
+</section>
+<section id="real" lang="zh-CN" data-transition="fade">
+<div class="split">
+<div class="col"><div><p class="eyebrow">进展</p><h2 class="h2s">它今天就能在手机上运行，<br>支持中英文。</h2></div>
+<div class="lists">
+<div class="lcol"><p class="tag">原型已实现</p><p class="li">完整闭环：发布、分发、提问、确认、复用</p><p class="li">七个角色，各有自己的视图和权限</p><p class="li">中英文一键切换</p></div>
+<div class="lcol"><p class="tag">尚未实现</p><p class="li">未接入邮件、聊天和会议纪要，更新靠粘贴</p><p class="li">不跨设备同步，每个浏览器各存一份</p><p class="li">自由文本的实时 AI 阅读已接入，但尚未端到端测试；示例更新为预先读好的结果</p></div>
+</div></div>
+<div class="phones"><div class="phone"><img src="/assets/relay/zh/today-elena.png" alt="Relay 中文首页：管理合伙人视角"></div><div class="phone"><img src="/assets/relay/zh/today-en.png" alt="同一个 Relay 首页的英文界面"></div></div>
+</div>
+<div class="foot"><p>截图来自可运行原型。公司、人物和数字均为虚构示例数据。</p><div class="pg"></div></div>
+</section>
+<section id="rollout" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">计划</p>
+<h2>前 30 天先跑通一条流程，再接入任何系统。</h2>
+<div class="grow"></div>
+<div class="three plan">
+<div class="step"><p class="num">第 1–30 天</p><p class="body">在真实材料上跑通一条流程：投资更新供给内容。只用粘贴，先测基线。</p></div>
+<div class="step"><p class="num">第 31–60 天</p><p class="body">接入团队现有的纪要和邮件工具，加入募资和活动。</p></div>
+<div class="step"><p class="num">第 61–90 天</p><p class="body">加入运营交接，用 Relay 开每周同步，决定哪些自建、哪些采购。</p></div>
+</div>
+<div class="measure"><p class="tag">衡量什么</p><p class="body">从提问到拿到可用答案的时间 · 每周同步会的时长 · 重复找投资人要资料的次数</p></div>
+<div class="foot"><p>先测基线。没有测量之前，不声称任何改善。</p><div class="pg"></div></div>
+</section>
+<section id="close" class="dark" lang="zh-CN" data-transition="fade">
+<div class="mark"><div class="dot"></div><p>Relay</p></div>
+<div class="grow"></div>
+<h1>答一次，<br>所有人醒来就能看到。</h1>
+<p class="lede cov">原型链接随本 deck 一起提供，可在手机上打开，附 60 秒导览。</p>
+<div class="grow"></div>
+<p class="small">Atticus · 2026 年 12 月</p>
+</section>
+<section id="appendix" class="soft" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">附录</p>
+<h2>Relay 的底层逻辑。</h2>
+<div class="grow"></div>
+<div class="toc">
+<p class="body">A1 · 保存哪些记录</p>
+<p class="body">A2 · 一条更新如何处理</p>
+<p class="body">A3 · 谁能看到什么</p>
+<p class="body">A4 · 问题如何回答</p>
+<p class="body">A5 · 模型、规则和人各做什么</p>
+<p class="body">A6 · 原型范围与已知局限</p>
+</div>
+<div class="foot"><p>Relay · 案例研究</p><div class="pg"></div></div>
+</section>
+<section id="a-data" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A1 · 数据模型</p>
+<h2 class="h2a">四类记录构成公司记忆，交接推动工作。</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:16%">记录</th><th style="width:24%">是什么</th><th style="width:36%">主要字段</th><th style="width:24%">何时过时</th></tr><tr><td><b>来源</b> Source</td><td>一份粘贴的更新，按段落切分</td><td>作者、时间、主题；每段带敏感度等级</td><td>不会过时，它是证据</td></tr><tr><td><b>事实</b> Fact</td><td>从一个段落中提取的一条论断</td><td>主题、键、值、截至时间、出处段落、敏感度、状态</td><td>同一主题和键出现了不同的新值</td></tr><tr><td><b>回答</b> Answer</td><td>公司确认过要使用的表述</td><td>问题、文本、引用段落、依据的事实、受众、确认人、状态</td><td>它依据的事实被替换</td></tr><tr><td><b>工作</b> Work</td><td>引用某条回答的稿子</td><td>负责人、引用的回答、截止日</td><td>它引用的回答过时</td></tr><tr><td><b>交接</b> Handoff</td><td>一个人向另一个人提出的请求</td><td>类型（确认、问题、任务、决定）、发起人、接收人、状态、可解除的阻塞</td><td>已关闭</td></tr></table>
+<div class="foot"><p>来源 → 事实 → 回答 → 工作 这条链，让一个数字的变化能标出所有引用它的稿子。</p><div class="pg"></div></div>
+</section>
+<section id="a-pipe" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A2 · 更新处理流程</p>
+<h2 class="h2a">一条更新经过六步，作者确认后才发布。</h2>
+<div class="grow"></div>
+<div class="six">
+<div class="cell"><p class="tag">1 · 规则</p><h3>切分</h3><p class="small">按段落把文本切成若干段。</p></div>
+<div class="cell"><p class="tag">2 · 模型</p><h3>阅读</h3><p class="small">提取事实：键、值、敏感度和所在段落；并建议该通知的同事及理由。</p></div>
+<div class="cell"><p class="tag">3 · 规则</p><h3>校验</h3><p class="small">输出限定在已知主题、已知人员、有效等级和真实段落之内。</p></div>
+<div class="cell"><p class="tag">4 · 规则</p><h3>比对</h3><p class="small">同主题同键出现新值即替换旧事实；相关回答随之过时，引用它们的稿子被标出。</p></div>
+<div class="cell"><p class="tag">5 · 规则</p><h3>分发</h3><p class="small">发给相关稿子的负责人、确认人、该主题上有未决问题的人和模型建议的同事。</p></div>
+<div class="cell hi"><p class="tag">6 · 人</p><h3>确认</h3><p class="small">作者审阅，可改敏感度等级，再发布。</p></div>
+</div>
+<div class="foot"><p>原型中，示例更新为预先读好的结果，替换表述由新事实按模板生成。</p><div class="pg"></div></div>
+</section>
+<section id="a-access" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A3 · 权限</p>
+<h2 class="h2a">敏感度按段落设定，并在模型看到文本之前生效。</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:18%">等级</th><th style="width:26%">含义</th><th style="width:24%">谁能看到</th><th style="width:32%">典型内容</th></tr><tr><td><b>1 · 可对外</b></td><td>可以对公司以外的人说</td><td>所有人</td><td>公开的投资逻辑、已上线功能、活动日期</td></tr><tr><td><b>2 · 内部</b></td><td>仅限员工</td><td>所有人</td><td>客户数、收入、LP 沟通</td></tr><tr><td><b>3 · 仅合伙人</b></td><td>受限</td><td>合伙人和项目负责人</td><td>估值、融资条款、坦率的风险判断</td></tr></table>
+<div class="rules">
+<p class="small"><b>先过滤，再给模型。</b>问题只基于提问者有权读取的记录作答，受限记录从不发送给模型。</p>
+<p class="small"><b>只告知存在，不展示内容。</b>提问者可以知道某条仅合伙人可见的记录存在，以及由谁负责。</p>
+<p class="small"><b>分发同样受限。</b>仅合伙人可见的理由，不会发给权限更低的人。</p>
+</div>
+<div class="foot"><p>等级在阅读时由系统建议，作者在发布前可以修改。</p><div class="pg"></div></div>
+</section>
+<section id="a-ask" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A4 · 问答</p>
+<h2 class="h2a">问题按固定顺序处理，模型只在需要综合时才写。</h2>
+<div class="grow"></div>
+<table class="tb"><tr><th style="width:9%">顺序</th><th style="width:27%">记录中有</th><th style="width:44%">Relay 返回</th><th style="width:20%">由谁完成</th></tr><tr><td>1</td><td>匹配的已确认回答</td><td>该表述、出处，以及能否对外</td><td>规则</td></tr><tr><td>2</td><td>已过时或待确认的回答</td><td>警告、起草好的替代表述，以及在谁手上</td><td>规则</td></tr><tr><td>3</td><td>提问者有权读取的事实</td><td>逐条附出处的摘要，标为尚未确认</td><td>模型；没有模型时由规则</td></tr><tr><td>4</td><td>只有仅合伙人可见的记录</td><td>告知记录存在及负责人</td><td>规则</td></tr><tr><td>5</td><td>什么都没有</td><td>最可能知道的人和一条可直接发送的问题；回复会存档</td><td>规则，再交给人</td></tr></table>
+<div class="foot"><p>匹配方式为关键词重合，配有简短的中英文同义词表。模型答案若没有有效引用，会被标为未经核实。</p><div class="pg"></div></div>
+</section>
+<section id="a-split" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A5 · 分工</p>
+<h2 class="h2a">模型负责读和写，规则负责比对和分发，人负责批准。</h2>
+<div class="grow"></div>
+<div class="three">
+<div class="step"><p class="num">模型</p><p class="body">读懂杂乱的文本，提取事实，建议敏感度和该通知谁，基于事实写摘要。</p></div>
+<div class="step"><p class="num">规则</p><p class="body">比对数值，标记回答过时，标出稿子，分发，执行权限，管理每一次状态变化。</p></div>
+<div class="step"><p class="num">人</p><p class="body">发布前确认更新，确认表述，回答没人写下过的问题，做决定。</p></div>
+</div>
+<div class="foot"><p>比对和权限从不依赖模型，所以同样的输入总是得到同样的结果。</p><div class="pg"></div></div>
+</section>
+<section id="a-limits" lang="zh-CN" data-transition="fade">
+<p class="eyebrow">A6 · 范围</p>
+<h2 class="h2a">原型跑通了闭环，以下部分仍待完成。</h2>
+<div class="grow"></div>
+<div class="two lim">
+<div class="lcol"><p class="li">所有数据均为虚构示例，没有使用任何公司的真实材料。</p><p class="li">状态保存在各自的浏览器里，还没有共享后端。</p><p class="li">更新靠粘贴，尚未接入邮件、聊天或会议纪要。</p><p class="li">实时模型阅读只在 Claude 内打开时可用，尚未端到端测试。</p></div>
+<div class="lcol"><p class="li">匹配基于关键词，适用于规模较小的记录集。</p><p class="li">替换表述由新事实按模板生成。</p><p class="li">工作时间固定为当地 09:00–18:00，未考虑周末和节假日。</p><p class="li">除记录本身外，没有单独的审批日志。</p></div>
+</div>
+<div class="foot"><p>Relay · 案例研究</p><div class="pg"></div></div>
+</section>
+
+</div>
+<script>function fit(){var w=document.documentElement.clientWidth;document.querySelector(".deck").style.zoom=Math.min(1,(w-(w>700?48:0))/1920)}addEventListener("resize",fit);fit()</script>
+</body></html>
